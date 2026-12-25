@@ -1,0 +1,19 @@
+-- Howl's Moving Castle (2004): yürüyen kale, ateş cini, çiçekli vadi, dört renkli kapı kadranı
+local _ENV = F.env()
+local green, sky, fire = '6EB85A', '6EC0EC', 'FF7A2E'
+theme {
+    font = 'Quicksand', data = 'Lato', radius = 13,
+    text = '2E4238', dim = '728A78', label = '2E7E5A', accent = 'D0481A', warn = 'A86400', crit = 'CC2E20',
+    bars = { 'F0803A', '4EA0D8', '5EAE58', 'A08AB4', 'E0567A' }, net = { '4EA0D8', 'F0803A' },
+    names = { system = 'Calcifer’s Hearth', net = 'The Black Door', io = 'Sophie’s Hat Shop', proc = 'Castle Household', weather = 'Over the Wastes' }, title_h = 27,
+    title = F.icon_title(function(x, y, i) local c = ({ 'F0503E', '4EA0D8', 'F2C23A', '5EAE58', '3A3A44' })[(i - 1) % 5 + 1] for k = 0, 4 do local a = k * 1.2566 - 1.57 dot(x + math.cos(a) * 4.4, y + math.sin(a) * 4.4, 3, c) end dot(x, y, 2.2, 'FFF2B0') end, '2E4238', { size = 16, rule = 'A9CFA4' }),
+    -- alev alev bar
+    bar = function(x, y, w, h, pct, c, ghost) rrect(x, y + 3, w, h - 4, 3.4, 'D5E3CC') if ghost > pct then rrect(x, y + 3, w * ghost / 100, h - 4, 3.4, c, 0.3) end local l = math.max(6, w * pct / 100) rrect(x, y + 3, l, h - 4, 3.4, c) local t = second() for i = 0, l // 8 - 1 do local X = x + 4 + i * 8 poly({ X - 3, y + 4, X + math.sin(t + i) * 1.4, y - 1 + (i + t) % 2, X + 3, y + 4 }, c) end dot(x + l - 5, y + 6.4, 1.3, 'FFFFFF') dot(x + l - 1.6, y + 6.4, 1.3, 'FFFFFF') end,
+    clip = true, header_h = 204,
+    header = function()
+        grad(0, 0, W, 204, { { 0, '5AB0E8' }, { 1, 'E6F6F4' } }) F.cloud(212, 40, 1.1, 'FFFFFF', 0.9) F.cloud(396, 66, 1.2, 'FFFFFF', 0.9) F.hills(601, 124, 24, 204, '9AB8C4', 1, 46) F.hills(602, 156, 7, 204, '8CCB6E', 1, 60, true)
+        local s, b = second() % 2 == 0 and 3 or -3, math.sin(second() * 2) * 1.6 at(304, 164 + b, 0, 0.96, 0.96, function() local m, d, l = '7E8088', '4E4E58', 'A9A8A4' for i, x in ipairs({ -40, -14, 16, 42 }) do local k = i % 2 == 0 and s or -s line({ x, -18, x + k * 2, 2, x + k, 18 }, d, 5) poly({ x + k - 8, 24, x + k, 14, x + k + 9, 24 }, d) end F.blob({ -58, -20, -62, -50, -40, -74, 0, -80, 42, -72, 62, -48, 56, -18, 0, -10 }, m) rect(-30, -96, 30, 26, 'C89A72') poly({ -35, -95, -15, -112, 5, -95 }, 'B0523A') rect(8, -90, 26, 20, 'D8B88A') poly({ 4, -89, 21, -103, 38, -89 }, '4E7A8A') rrect(-8, -122, 11, 24, 2, d) rrect(28, -112, 8, 22, 2, d) rect(44, -84, 7, 24, d) rrect(-66, -46, 20, 14, 4, l) dot(-68, -39, 7, d) for i = 0, 3 do ring(-24 + i * 20, -46, 7.4, l, 2.4) dot(-24 + i * 20, -46, 5, i % 2 == 0 and 'FFE08A' or '3A4A54') end F.blob({ -50, -26, -58, -20, -46, -12, 40, -10, 54, -18, 44, -26, 0, -22 }, d) for i = 0, 7 do poly({ -40 + i * 11, -22, -34 + i * 11, -22, -37 + i * 11, -14 }, 'F2EEE0') end poly({ 54, -66, 84, -78, 80, -56, 58, -48 }, 'C89A72') rect(-26, -88, 8, 10, 'FFE08A') rect(-12, -88, 8, 10, 'FFE08A') rect(17, -84, 8, 9, 'FFE08A') end)
+        local t = second() for i = 0, 4 do local k = ((i * 12 + t * 4) % 60) / 60 dot(304 - 3 + k * 40, 40 - k * 40, 5 + k * 12, 'FFFFFF', 0.7 * (1 - k)) end local r = random(603) for i = 1, 44 do local x, y = r(0, W), r(178, 202) dot(x, y, 2.4, ({ 'F078A0', 'FFFFFF', 'F8D24A', 'F0603E' })[i % 4 + 1]) end
+        F.stamp(PAD - 2, 72, { size = 58, c = 'FFFFFF', c2 = 'C83E12', c3 = '1E4A5A' }) local f = math.sin(t * 2) * 2 at(48, 176, 0, 1, 1, function() F.blob({ -15, 8, -17, -8, -9, -16, -11, -26, -1, -20, f, -36, 8, -20, 13, -24, 17, -8, 14, 8, 0, 12 }, fire) F.blob({ -9, 8, -9, -4, 0, -14, 9, -4, 8, 8, 0, 10 }, 'FFD05A') dot(-4, -2, 3, 'FFFFFF') dot(5, -2, 3, 'FFFFFF') dot(-3.6, -2, 1.3, '2E1A14') dot(4.6, -2, 1.3, '2E1A14') F.flow({ -4, 5, 0.5, 7, 5, 5 }, '8E2A12', 1.4) end) at(108, 172, 0, 1, 1, function() dot(0, 0, 17, '8E6A4A') for i = 0, 3 do F.wedge(0, 0, 14, i * math.pi / 2, (i + 1) * math.pi / 2, ({ 'F0503E', '4EA0D8', '3A3A44', '5EAE58' })[i + 1]) end line({ 0, 0, 0, -12 }, 'FFFFFF', 2.4) dot(0, 0, 3.4, 'F2D27A') end)
+    end, paper = F.fade('FAFBF0', 'E6F0DA'),
+}

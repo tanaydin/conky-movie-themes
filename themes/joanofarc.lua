@@ -1,0 +1,18 @@
+-- The Passion of Joan of Arc (1928): yakın plan yüz ve gözyaşı, hasır taç, gölgeden haç, alevler, yargıçlar
+local _ENV = F.env()
+local wht, blk, org, grey, straw = 'EFEDE6', '121112', 'E8863A', '8C8A88', 'D3BC82'
+theme {
+    font = 'P052', data = 'Lato', radius = 1,
+    text = wht, dim = '9C9894', label = 'E3D0A0', accent = 'FFE3AE', warn = 'E0A252', crit = 'F0684A',
+    bars = { straw, 'DAD8D2', org, '7C7876', 'D8583A' }, net = { 'DAD8D2', org },
+    names = { system = 'Rouen, 30 May 1431', net = 'The Voices', io = 'Trial Records', proc = 'The Judges', weather = 'Smoke and Doves' }, title_h = 28,
+    title = function(y, name, note) for i = 0, 1 do local X = i == 0 and PAD + 6 or W - PAD - 6 end rect(PAD + 5, y + 3, 2, 18, straw) rect(PAD, y + 8, 12, 2, straw) text(name, PAD + 21, y + 17, 17.5, wht, 'l') if note then text(note, W - PAD, y + 16, 10.5, '9C9894', 'r', false, 'Lato') end rect(PAD + 21, y + 23, F.INNER - 21, 0.8, '6A6664') end,
+    -- mum fitili gibi dizilen küçük alevler
+    bar = F.cells(7, function(x, y, h, c, a, i) local o = a == 1 and (second() + i) % 3 * 0.5 or 0 F.blob({ x + 0.4, y + 8, x + 1.4, y + 4, x + 3, y - 0.6 + o, x + 4.8, y + 4, x + 5.8, y + 8, x + 3, y + h }, c, a) if a == 1 then F.blob({ x + 2, y + 8.4, x + 3, y + 5, x + 4.2, y + 8.4, x + 3, y + 10 }, 'FFF6DC') end end, '3C3836', 0.99),
+    clip = true, header_h = 206,
+    header = function()
+        grad(0, 0, W, 206, { { 0, 'DAD8D2' }, { 1, 'A9A6A2' } }) poly({ 196, 0, 420, 0, 420, 206, 254, 206 }, 'EFEDE6') rect(382, 14, 10, 104, 'B9B6B0') rect(356, 44, 62, 10, 'B9B6B0') poly({ 170, 206, 170, 40, 196, 26, 220, 60, 216, 206 }, '5E5A58') for i = 0, 2 do at(184 + i * 5, 92 + i * 38, 0, 1, 1, function() oval(0, 0, 12, 14, 'BCB4A8') F.blob({ -14, -4, -12, -17, 0, -21, 12, -17, 13, -4, 0, -9 }, blk) line({ 2, -2, 8, -1 }, blk, 1.5) F.flow({ 2, 7, 6, 5, 9, 7 }, blk, 1.2) end) end
+        local t = second() at(302, 120, -0.1, 1.12, 1.12, function() F.blob({ -44, 90, -36, 52, -16, 40, 18, 40, 42, 54, 54, 90 }, '5E5A56') F.blob({ -13, 48, -13, 26, 13, 26, 14, 48, 0, 56 }, 'C9C0B2') F.blob({ -31, -8, -28, -40, 0, -56, 28, -40, 31, -8, 24, 20, 9, 38, -8, 38, -24, 20 }, 'E3DACB') F.blob({ 31, -8, 28, -40, 14, -50, 21, -20, 16, 14, 4, 38, 9, 38, 24, 20 }, 'C2B8A8', 0.75) F.blob({ -33, -14, -34, -46, -14, -62, 14, -62, 34, -46, 33, -14, 25, -35, 8, -42, -10, -41, -25, -34 }, '2E2A28') for i, x in ipairs({ -13, 13 }) do oval(x, -9, 8.4, 5.4, 'FBFAF6') dot(x + 1, -12, 4, '4A4644') dot(x + 1, -12, 1.9, blk) dot(x + 2.4, -13.4, 1.1, 'FFFFFF') F.flow({ x - 9, -11, x, -16.4, x + 9, -11 }, '2E2A28', 1.8) F.flow({ x - 9, -22, x, -26, x + 8, -23 }, '2E2A28', 1.8) end F.flow({ 1, -6, 4, 7, -2, 9 }, '9A8E80', 1.6) F.flow({ -8, 21, 0, 19, 9, 22 }, '8E5A50', 2.6) F.flow({ -4, 26, 0, 27.4, 5, 26 }, 'A89C8E', 1.4) local d = t % 8 * 3.4 line({ -15, -2, -17, d + 1 }, 'FFFFFF', 1.8, 0.9) oval(-17, d + 2, 2.4, 3.4, 'FFFFFF') for i = 0, 10 do local a = math.pi + 0.35 + i * 0.244 at(math.cos(a) * 35, -28 + math.sin(a) * 29, a + 1.57 + (i % 2 == 0 and 0.4 or -0.4), 1, 1, function() rrect(-2.4, -8, 4.8, 17, 2.4, i % 2 == 0 and straw or 'B09A62') end) end end)
+        for i = 0, 7 do F.flame(228 + i * 27, 210, 1 + (i * 3 + t) % 4 * 0.22) end for i = 0, 2 do F.bird(230 + i * 19 + t * 0.4, 24 + i % 2 * 9, 0.8, '4A4644') end F.veil('1E1C1C', 196, 206, 0.9) F.stamp(PAD - 2, 72, { size = 62, c = wht, c2 = org, c3 = 'DAD8D2' }) at(58, 178, 0, 1, 1, function() for i = 0, 15 do local a = i * 0.3927 at(math.cos(a) * 32, math.sin(a) * 13, a + (i % 2 == 0 and 0.9 or -0.9), 1, 1, function() rrect(-2, -8, 4, 16, 2, i % 2 == 0 and straw or 'A89058') end) end end)
+    end, paper = F.fade('2A2726', '100F0F'),
+}

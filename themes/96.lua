@@ -1,0 +1,19 @@
+-- 96 (2018): yağmurlu gece şehri, sarı elbiseli kadın ve sırt çantalı fotoğrafçı, okul defteri, polaroidler, metro
+local _ENV = F.env()
+local yel, blue, teal, ink, wht = 'F8C83A', '3E5EA8', '4EB8C0', '16203A', 'F2F4FA'
+theme {
+    font = 'Quicksand', data = 'Lato', radius = 11,
+    text = 'F2F2EE', dim = '98A6C4', label = 'FFD976', accent = 'FFEBA0', warn = 'FFB04A', crit = 'FF7A70',
+    bars = { yel, teal, 'F08A9A', '8292B4', 'F09A4A' }, net = { teal, yel },
+    names = { system = 'Class of ’96', net = 'Reunion Group Chat', io = 'The Memory Box', proc = 'Ram & Janu', weather = 'One Night in Chennai' }, title_h = 27,
+    title = F.icon_title(function(x, y) at(x, y, -0.15, 1, 1, function() rect(-7, -8, 14, 16.4, wht) rect(-5.4, -6.4, 10.8, 10, teal) dot(-2, 0, 2, yel) dot(2.4, 0, 2, ink) end) end, 'F2F2EE', { size = 16.5, dx = 25, rule = '4A5E8E' }),
+    -- defter çizgisinde el yazısı dalgası
+    bar = function(x, y, w, h, pct, c, ghost) for k = 0, 2 do line({ x, y + 1 + k * 4.6, x + w, y + 1 + k * 4.6 }, '3E4E76', 0.7) end if ghost > pct then rect(x, y + 7.4, w * ghost / 100, 1.6, c, 0.45) end local l = w * pct / 100 if l > 6 then local p = {} for i = 0, l // 2 do p[#p + 1] = x + i * 2 p[#p + 1] = y + 5.6 + math.sin(i * 0.9) * 3.4 end line(p, c, 1.9) end at(x + math.max(3, l) + 2, y + 5, 0.7, 1, 1, function() rect(-1.4, -8, 2.8, 9, yel) poly({ -1.4, 1, 1.4, 1, 0, 4 }, wht) end) end,
+    clip = true, header_h = 204,
+    header = function()
+        grad(0, 0, W, 204, { { 0, '101A36' }, { 1, '3E5A94' } }) local t = second() F.city(1351, 150, 34, 100, '1E2C54', yel, 18, 34) rect(150, 96, 280, 7, '2E4070') for i = 0, 3 do rect(196 + i * 68, 100, 9, 56, '2E4070') end local tx = 120 + t * 5 % 330 at(tx, 95, 0, 1, 1, function() rrect(0, -16, 96, 16, 4, 'C9D3E4') rect(0, -6, 96, 2.4, teal) for i = 0, 6 do rect(5 + i * 13, -13, 9, 6, 'FFEBA0') end end) rect(0, 150, W, 54, '1A2648') for i, q in ipairs({ { 214, yel }, { 268, teal }, { 340, 'F08A9A' }, { 392, yel } }) do for k = 0, 4 do rect(q[1] - 6 + math.sin(k * 2 + t) * 3, 158 + k * 9, 14 - k * 1.6, 3, q[2], 0.4) end end
+        for i, x in ipairs({ 206, 406 }) do rect(x - 1.4, 60, 2.8, 100, ink) F.flow({ x, 60, x + (i == 1 and 9 or -9), 52, x + (i == 1 and 19 or -19), 56 }, ink, 2.6) dot(x + (i == 1 and 19 or -19), 58, 4, 'FFEBA0') glow(x + (i == 1 and 19 or -19), 60, 40, 'FFEBA0', 0.8) end
+        at(282, 196, 0, 1.6, 1.6, function() F.man(0, 0, 1.12, '4A6A5E') rrect(-14, -33, 9, 18, 4, '2E3A2E') dot(0, -40, 5.4, 'A87450') F.blob({ -6.4, -39, -6.6, -46, 0, -49, 6.6, -46, 6.4, -39, 0, -43 }, '14100E') F.blob({ -5, -38, 0, -36, 5, -38, 4, -33, -4, -33 }, '14100E') rrect(-3.4, -26, 8, 6, 1.4, ink) dot(0.6, -23, 2, 'C9D3E4') end) at(330, 196, 0, 1.55, 1.55, function() F.man(0, 0, 1.08, yel, { dress = true }) dot(0, -37, 5, 'C08A62') F.blob({ -6, -20, -6.6, -40, 0, -44, 6.6, -40, 6, -20, 4, -36, -4, -37 }, '14100E') F.flow({ -6, -28, 0, -23, 7, -28 }, teal, 2.4) end) at(306, 120, 0, 1, 1, function() F.wedge(0, 0, 52, math.pi, 2 * math.pi, '2E3E70') for i = -1, 1 do F.flow({ 0, -52, i * 22, -30, i * 34, 0 }, '4A5E94', 1.3) end line({ 0, -52, 0, 34 }, 'C9D3E4', 1.8) line({ 0, -52, 0, -58 }, 'C9D3E4', 2) end)
+        F.rain(75, 'C9DCF6', 0.45, 0, 204, 0.08) F.veil('14203E', 188, 204, 0.7) F.stamp(PAD - 2, 72, { size = 58, c = wht, c2 = yel, c3 = 'DDE4F2' }) for i, q in ipairs({ { 42, -0.14, 'F08A9A' }, { 78, 0.08, teal }, { 114, -0.05, yel } }) do at(q[1], 178, q[2], 1, 1, function() rect(-15, -18, 30, 36, 'FBFAF4') rect(-12, -15, 24, 23, q[3]) if i == 1 then dot(-4, -3, 4, ink) dot(5, -3, 4, 'FFFFFF') rect(-9, 2, 9, 6, ink) rect(1, 2, 9, 6, 'FFFFFF') elseif i == 2 then F.blob({ 0, 5, -8, -3, -5, -9, 0, -5, 5, -9, 8, -3 }, 'FFFFFF') else text('96', 0, 3, 15, ink, 'c', true) end end) end
+    end, paper = F.fade('22305A', '0E1530'),
+}

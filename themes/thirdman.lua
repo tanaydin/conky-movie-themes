@@ -1,0 +1,18 @@
+-- The Third Man (1949): eğik açı, ıslak taşlarda uzun gölge, kapı eşiğindeki adam ve kedi, kanal tüneli, kanun telleri
+local _ENV = F.env()
+local wht, blk, grey, gold = 'EDEEEA', '0C0D0F', '84888C', 'D9BC7E'
+theme {
+    font = 'C059', data = 'Lato', radius = 0,
+    text = wht, dim = '969A9E', label = 'DCCBA0', accent = 'F6DFA4', warn = 'DCA45A', crit = 'E8705C',
+    bars = { gold, 'D3D7D8', 'A3A9AE', '74797E', 'CC7E58' }, net = { 'D3D7D8', gold },
+    names = { system = 'Vienna, Four Zones', net = 'Zither Strings', io = 'The Sewers', proc = 'Harry’s Friends', weather = 'Night on the Prater' }, title_h = 28,
+    title = function(y, name, note) at(PAD, y + 17, -0.035, 1, 1, function() text(name, 0, 0, 16.5, 'DCCBA0', 'l', true) end) if note then text(note, W - PAD, y + 16, 10.5, '969A9E', 'r', false, 'Lato') end for k = 0, 3 do line({ PAD, y + 20 + k * 1.9, W - PAD, y + 20 + k * 1.9 }, k % 2 == 0 and gold or grey, 0.6) end end, note_y = 16,
+    -- titreşen kanun teli
+    bar = function(x, y, w, h, pct, c, ghost) local t = second() for k = 0, 2 do line({ x, y + 2 + k * 3.6, x + w, y + 2 + k * 3.6 }, '43474C', 0.9) if ghost > pct then line({ x, y + 2 + k * 3.6, x + w * ghost / 100, y + 2 + k * 3.6 }, c, 1.2, 0.4) end end local l = w * pct / 100 if l > 6 then for k = 0, 2 do local p, n = {}, 14 for i = 0, n do p[#p + 1] = x + l * i / n p[#p + 1] = y + 2 + k * 3.6 + math.sin(i * 1.57 + t * (k + 1)) * math.sin(i / n * math.pi) * 1.4 end line(p, c, 1.5) end end rect(x + l - 1, y, 2.4, h, wht) end,
+    clip = true, header_h = 204,
+    header = function()
+        rect(0, 0, W, 204, '1E2024') at(300, 104, -0.09, 1, 1, function() poly({ -130, -130, -40, -90, -40, 70, -130, 130 }, '3A3E44') poly({ 140, -130, 52, -86, 52, 66, 140, 130 }, '2A2D32') rect(-40, -110, 92, 176, '101216') for j = 0, 4 do for i = 0, 2 do poly({ -122 + i * 28, -84 + j * 34 + i * 6, -106 + i * 28, -80 + j * 34 + i * 5, -106 + i * 28, -60 + j * 33 + i * 3, -122 + i * 28, -60 + j * 34 + i * 3 }, (i + j * 2) % 4 == 0 and 'F2E3B4' or '1A1C20') end end poly({ -40, 66, 52, 66, 160, 150, -150, 150 }, '5E6268') for j = 0, 5 do for i = -6, 6 do oval(i * (11 + j * 4) + j % 2 * 6, 71 + j * j * 1.7 + j * 3, 4 + j * 1.3, 1.5 + j * 0.6, '8A8F95', 0.85) end end glow(6, 40, 86, 'F6F2E0', 0.95) end)
+        poly({ 306, 152, 316, 152, 352, 204, 266, 204 }, blk, 0.85) at(310, 156, 0, 1.12, 1.12, function() F.man(0, 0, 1.1, blk, { coat = true, hat = true }) end) at(386, 182, 0, 1.5, 1.5, function() rect(-20, -70, 38, 80, '08090A') F.frame(-20, -70, 38, 80, 0, '5E6268', 2.4) poly({ -16, -66, 15, -66, 9, -30, -9, -30 }, 'F6F2E0', second() % 9 < 6 and 0.5 or 0.12) F.blob({ -11, 8, -11, -22, 0, -29, 11, -22, 11, 8 }, '17191D') dot(0, -35, 5.4, 'E9DCC4') oval(0, -39, 10, 2.2, '17191D') F.blob({ -6, -39, -5, -46, 5, -46, 6, -39 }, '17191D') F.flow({ -2, -32.6, 0.6, -31.6, 3, -33 }, blk, 1) end) at(362, 197, 0, 1, 1, function() F.blob({ -6, 0, -7, -9, -3, -14, 4, -12, 6, 0 }, 'C9CCCB') dot(-3, -16, 4, 'C9CCCB') poly({ -6, -18, -6, -23, -3, -19 }, 'C9CCCB') poly({ -2, -19, 0, -23, 1, -17 }, 'C9CCCB') F.flow({ 5, -2, 12, -3, 13, -11 }, 'C9CCCB', 2) end)
+        F.veil('121316', 192, 204, 0.88) F.stamp(PAD - 2, 72, { size = 60, c = wht, c2 = gold, c3 = 'D9DAD6' }) at(56, 176, 0, 1, 1, function() ring(0, 0, 21, grey, 2) ring(0, 0, 17, grey, 1) local a = second() * 0.04 for i = 0, 7 do local q = i * 0.785 + a line({ 0, 0, math.cos(q) * 21, math.sin(q) * 21 }, grey, 0.9) rrect(math.cos(q) * 21 - 3, math.sin(q) * 21 - 2, 6, 5, 1, gold) end line({ 0, 0, -11, 26 }, grey, 2) line({ 0, 0, 11, 26 }, grey, 2) end)
+    end, paper = F.fade('24272B', '0C0D0F'),
+}

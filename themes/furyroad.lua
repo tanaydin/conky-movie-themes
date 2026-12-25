@@ -1,0 +1,20 @@
+-- Mad Max: Fury Road (2015): turuncu çöl, mavi gece, savaş kamyonu, alev püskürten gitar, direksiyon
+local _ENV = F.env()
+local org, teal, blk = 'F07A1E', '2AA0B4', '1C0E08'
+theme {
+    font = 'League Spartan', data = 'Liberation Sans Narrow', upper = true, radius = 0,
+    text = 'FFEBD0', dim = 'C69A78', label = 'FFB45E', accent = '6EE0F0', warn = 'FFA22E', crit = 'FF5636',
+    bars = { org, teal, 'F8D07A', 'A3866E', 'F0442A' }, net = { teal, org },
+    names = { system = 'The Citadel', net = 'War Drums', io = 'Guzzolene', proc = 'War Boys', weather = 'What a Lovely Day' },
+    core = function(i) return 'V8 #' .. i end, title_h = 27,
+    title = function(y, name, note) ring(PAD + 9, y + 11, 8, org, 2.8) for k = 0, 2 do local a = k * 2.094 - 1.57 line({ PAD + 9, y + 11, PAD + 9 + math.cos(a) * 7, y + 11 + math.sin(a) * 7 }, org, 2.2) end dot(PAD + 9, y + 11, 2.6, 'FFEBD0') text(name, PAD + 26, y + 16.5, 16.5, 'FFB45E', 'l', true) if note then text(note, W - PAD, y + 15, 11, 'C69A78', 'r', false, 'Liberation Sans Narrow') end F.flow({ PAD + 26, y + 22, PAD + 90, y + 23.4, PAD + 180, y + 21.4, PAD + 270, y + 23.6, W - PAD, y + 21 }, org, 2) end,
+    -- egzoz alevi
+    bar = function(x, y, w, h, pct, c, ghost) rect(x, y + 3.4, w, 4.4, '4E2E1C') if ghost > pct then rect(x, y + 3.4, w * ghost / 100, 4.4, c, 0.35) end local l, r = w * pct / 100, random(second() + math.floor(x + y)) local p = { x, y + 2 } local n = math.max(1, l // 9) for i = 1, n do p[#p + 1] = x + l * (i - 0.5) / n p[#p + 1] = y + r(-1, 2.6) p[#p + 1] = x + l * i / n p[#p + 1] = y + 3 end p[#p + 1] = x + l + 3 p[#p + 1] = y + 5.5 for i = n, 1, -1 do p[#p + 1] = x + l * i / n p[#p + 1] = y + 8 p[#p + 1] = x + l * (i - 0.5) / n p[#p + 1] = y + r(8.6, 12) end p[#p + 1] = x p[#p + 1] = y + 9 if l > 3 then poly(p, c) rect(x, y + 4.6, l * 0.8, 1.8, 'FFF0B0', 0.85) end end,
+    clip = true, header_h = 204,
+    header = function()
+        grad(0, 0, W, 204, { { 0, '1E7E94' }, { 0.4, 'F0A04A' }, { 1, 'E0621A' } }) F.blob({ 330, 134, 338, 84, 332, 58, 356, 50, 384, 58, 380, 88, 392, 134 }, 'A8481E') F.blob({ 300, 134, 306, 100, 324, 96, 330, 134 }, 'A8481E') for i = 0, 5 do dot(344 + i % 3 * 13, 74 + i // 3 * 16, 3, '3A160A') end local t = second() for i = 0, 7 do dot(250 - i * 13 + math.sin(t / 5 + i) * 6, 84 - i % 3 * 14, 22 + i * 3, 'C8561E', 0.4) end if t % 9 < 1 then line({ 214, 10, 206, 40, 220, 46, 204, 92 }, 'FFFFFF', 2.4) end F.hills(851, 144, 8, 204, 'D8621E', 1, 60, true) rect(0, 176, W, 28, 'B84A12')
+        at(296 + math.sin(t * 2), 184, 0, 1.12, 1.12, function() rrect(-94, -38, 98, 27, 8, blk) for i = 0, 3 do rect(-86 + i * 24, -38, 2.4, 27, 'A8481E') end for i = 0, 8 do poly({ -90 + i * 11, -38, -84 + i * 11, -38, -87 + i * 11, -47 }, blk) end rect(4, -48, 30, 37, blk) poly({ 34, -30, 64, -26, 70, -11, 34, -11 }, blk) poly({ 12, -44, 30, -44, 32, -32, 12, -32 }, 'F8D07A') rect(5, -72, 4.4, 26, blk) rect(12, -68, 4.4, 22, blk) F.flame(7, -72, 0.7) F.flame(14, -68, 0.6) for _, x in ipairs({ -80, -58, -10, 46 }) do dot(x, -4, 11, '0C0604') dot(x, -4, 5, 'A8481E') end poly({ 66, -22, 84, -7, 66, -5 }, blk) dot(64, -20, 2.6, 'FFF6C8') line({ -52, -40, -52, -90 }, blk, 2) at(-52, -90, math.sin(t) * 0.2, 1, 1, function() F.man(0, 0, 0.62, blk) end) end)
+        for i = 0, 9 do oval(166 + i * 24 + math.sin(t + i) * 5, 192 + i % 2 * 5, 25, 9, 'FFC47A', 0.5) end at(392, 128, 0, 1, 1, function() F.man(0, 58, 0.85, blk) line({ -13, 40, 13, 26 }, 'E0341A', 5) for i = 0, 5 do local a = -0.5 - i * 0.02 dot(14 + i * 5, 24 - i * 6, 3.4 + i, i < 3 and 'FFF0A0' or org, 0.9 - i * 0.1) end end)
+        F.stamp(PAD - 2, 72, { size = 62, c = 'FFF6E0', c2 = blk, c3 = 'FFF2DA', upper = true, sub = 'Liberation Sans Narrow' }) at(54, 172, math.sin(t / 2) * 0.35, 1, 1, function() ring(0, 0, 21, blk, 5.4) for k = 0, 2 do local a = k * 2.094 - 1.57 line({ 0, 0, math.cos(a) * 19, math.sin(a) * 19 }, blk, 4) end dot(0, 0, 8, 'FFEBD0') dot(-3, -1, 2, blk) dot(3, -1, 2, blk) rect(-2.4, 3, 5, 3, blk) end)
+    end, paper = F.fade('4A2010', '1E0C06'),
+}
